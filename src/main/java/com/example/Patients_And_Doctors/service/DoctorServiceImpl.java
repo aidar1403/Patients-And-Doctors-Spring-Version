@@ -1,5 +1,6 @@
 package com.example.Patients_And_Doctors.service;
 
+import com.example.Patients_And_Doctors.dto.DoctorDTO;
 import com.example.Patients_And_Doctors.model.Doctor;
 import com.example.Patients_And_Doctors.repository.DoctorRepository;
 import org.springframework.stereotype.Service;

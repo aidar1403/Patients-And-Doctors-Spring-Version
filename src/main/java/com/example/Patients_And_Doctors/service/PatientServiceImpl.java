@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class PatientServiceImp implements PatientService {
+public class PatientServiceImpl implements PatientService {
     private final PatientRepository patientRepository;
-    public PatientServiceImp(PatientRepository patientRepository) {
+    public PatientServiceImpl(PatientRepository patientRepository) {
         this.patientRepository = patientRepository;
     }
 
