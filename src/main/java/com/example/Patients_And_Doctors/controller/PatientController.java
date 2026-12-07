@@ -8,17 +8,22 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/patients")
+
 public class PatientController {
     @Autowired
     private PatientService patientService;
+
     @GetMapping
     public List<Patient> getPatients() {
         return patientService.getAllPatients();
     }
+
+
     @PostMapping
     public void addPatient(@RequestBody Patient patient) {
         patientService.addPatient(patient);
     }
+
     @DeleteMapping("/{id}")
     public void deletePatient(@PathVariable int id) {
         patientService.deletePatient(id);

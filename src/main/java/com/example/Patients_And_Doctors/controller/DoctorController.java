@@ -9,16 +9,20 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/doctors")
 public class DoctorController {
+
     @Autowired
     private DoctorService doctorService;
+
     @GetMapping
     public List<Doctor> getAllDoctors() {
         return doctorService.getAllDoctors();
     }
+
     @PostMapping
     public void addDoctor(@RequestBody Doctor doctor) {
         doctorService.addDoctor(doctor);
     }
+
     @DeleteMapping("/{id}")
     public void deleteDoctor(@PathVariable int id) {
         doctorService.deleteDoctor(id);

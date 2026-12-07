@@ -6,23 +6,24 @@ import jakarta.persistence.*;
 public class Patient{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private String fullName;
-    private String disease;
+    @Column(unique = true)
+    private String personalNumber;
 
     public Patient() {}
 
-    public Patient(int id, String fullName, String disease){
+    public Patient(Long id, String fullName, String personalNumber) {
         this.id = id;
         this.fullName = fullName;
-        this.disease = disease;
+        this.personalNumber = personalNumber;
     }
-    public int getId() {return id;}
+    public Long getId() {return id;}
     public String getFullName() {return fullName;}
-    public String getDisease() {return disease;}
+    public String getPersonalNumber() {return personalNumber;}
 
-    public void setId(int id) {this.id = id;}
+    public void setId(Long id) {this.id = id;}
     public void setFullName(String fullName) {this.fullName = fullName;}
-    public void setDisease(String disease) {this.disease = disease;}
+    public void setPersonalNumber(String personalNumber) {this.personalNumber = personalNumber;}
 }
 
