@@ -6,7 +6,7 @@ import java.util.List;
 
 
 public interface PatientService {
-    List<Patient> findAllPatients();
+    List<Patient> getAllPatients();
     Optional<Patient> findPatientById(Long id);
     Patient createPatient(Patient patient);
     void deletePatient(Long id);

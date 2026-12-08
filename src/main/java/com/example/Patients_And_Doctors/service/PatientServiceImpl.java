@@ -15,7 +15,7 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
-    public List<Patient> findAllPatients() {
+    public List<Patient> getAllPatients() {
         return patientRepository.findAll();
     }
 

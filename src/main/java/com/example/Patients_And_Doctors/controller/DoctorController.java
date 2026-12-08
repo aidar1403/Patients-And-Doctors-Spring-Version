@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/doctors")
+@RequestMapping("/api/doctors")
 public class DoctorController {
     private final DoctorService doctorService;
 
@@ -25,8 +25,12 @@ public class DoctorController {
     }
 
     @PostMapping
-    public DoctorDTO createDoctor(@RequestBody Doctor doctor) {
-        Doctor saved =  doctorService.createDoctor(doctor);
+    public DoctorDTO createDoctor(@RequestBody DoctorDTO doctorDTO) {
+        Doctor doctor = new Doctor();
+        doctor.setFullName(doctorDTO.getFullName());
+        doctor.setSpecialty(doctorDTO.getSpecialty());
+        // (Позже сюда добавим логин и пароль, когда будем делать регистрацию)
+        Doctor saved = doctorService.createDoctor(doctor);
         return new DoctorDTO(saved.getId(), saved.getFullName(), saved.getSpecialty());
     }
 }

@@ -14,7 +14,7 @@ public class DoctorDTO {
     }
     public Long getId() {return id;}
     public String getFullName() {return fullName;}
-    public String getSpeciality() {return speciality;}
+    public String getSpecialty() {return speciality;}
     public void setId(Long id) {this.id = id;}
     public void setFullName(String fullName) {this.fullName = fullName;}
     public void setSpeciality(String speciality) {this.speciality = speciality;}
