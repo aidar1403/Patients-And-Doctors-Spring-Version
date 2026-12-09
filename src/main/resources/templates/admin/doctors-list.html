@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Все врачи</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h2>Список врачей</h2>
+<p><a th:href="@{/admin/doctors/new}">➕ Добавить врача</a></p>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ФИО</th>
+        <th>Специальность</th>
+        <th>Логин</th>
+        <th>Действия</th>
+    </tr>
+    <tr th:each="doc : ${doctors}">
+        <td th:text="${doc.id}">1</td>
+        <td th:text="${doc.fullName}">Иван</td>
+        <td th:text="${doc.specialty}">Хирург</td>
+        <td th:text="${doc.login}">ivan</td>
+        <td>
+            <!-- Позже добавим кнопку удаления -->
+            <button disabled>Удалить</button>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/dashboard}">Назад на главную</a>
+</body>
+</html>

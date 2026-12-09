@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить врача</title>
+</head>
+<body>
+<h2>Добавить нового врача</h2>
+
+<form th:action="@{/admin/doctors/save}" th:object="${doctor}" method="post">
+    <p>
+        <label>ФИО: <input type="text" th:field="*{fullName}" required/></label>
+    </p>
+    <p>
+        <label>Специальность: <input type="text" th:field="*{specialty}" required/></label>
+    </p>
+    <p>
+        <label>Логин: <input type="text" th:field="*{login}" required/></label>
+    </p>
+    <p>
+        <label>Пароль: <input type="password" th:field="*{password}" required/></label>
+    </p>
+    <button type="submit">Создать врача</button>
+    <a th:href="@{/dashboard}">Отмена</a>
+</form>
+</body>
+</html>

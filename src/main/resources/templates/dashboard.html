@@ -3,10 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <title>Панель управления</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .btn { display: inline-block; padding: 10px 15px; margin: 10px 0; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        .btn:hover { background: #0056b3; }
+    </style>
 </head>
 <body>
-<h2>Добро пожаловать в систему!</h2>
-<p>Вы успешно вошли.</p>
-<a th:href="@{/logout}">Выйти</a>
+<h2>Панель управления</h2>
+
+<!-- БЛОК ДЛЯ АДМИНА -->
+<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <h3>Вы вошли как Администратор</h3>
+    <p><a th:href="@{/admin/doctors/new}" class="btn">➕ Добавить нового врача</a></p>
+    <p><a th:href="@{/admin/doctors}" class="btn" style="background: #28a745;">📋 Посмотреть всех врачей (Таблица)</a></p>
+</div>
+
+<!-- БЛОК ДЛЯ ВРАЧА -->
+<div th:if="${#authorization.expression('hasRole(''DOCTOR'')')}">
+    <h3>Вы вошли как Врач</h3>
+    <!-- Здесь позже будет список записей к врачу -->
+</div>
+
+<hr>
+
+<!-- Кнопка выхода (доступна всем) -->
+<form th:action="@{/logout}" method="post" style="margin-top: 20px;">
+    <button type="submit" class="btn" style="background: #dc3545;">Выйти</button>
+</form>
 </body>
 </html>

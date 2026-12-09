@@ -25,6 +25,7 @@ public class DataInitializer implements CommandLineRunner{
             admin.setSpecialty("Admin");
             admin.setLogin("admin");
             admin.setPassword(passwordEncoder.encode("admin123"));
+            admin.setRole("ROLE_ADMIN");
             doctorRepository.save(admin);
             System.out.println("Админ создан! Логин: admin, Пароль: admin123");
         }
