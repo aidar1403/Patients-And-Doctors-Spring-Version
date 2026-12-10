@@ -31,7 +31,7 @@ public class DoctorDTO {
 
     public void setId(Long id) {this.id = id;}
     public void setFullName(String fullName) {this.fullName = fullName;}
-    public void setSpeciality(String speciality) {this.specialty = speciality;}
+    public void setSpecialty(String specialty) {this.specialty = specialty;}
     public void setLogin(String login) {this.login = login;}
     public void setPassword(String password) {this.password = password;}
 }

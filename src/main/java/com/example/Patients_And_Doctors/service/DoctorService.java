@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface DoctorService {
  List<Doctor> getAllDoctors();
- Optional<Doctor> GetDoctorById(Long id);
+ Optional<Doctor> getDoctorById(Long id);
  Doctor createDoctor(Doctor doctor);
  void deleteDoctor(Long id);
  Optional<Doctor> findDoctorByLogin(String login);

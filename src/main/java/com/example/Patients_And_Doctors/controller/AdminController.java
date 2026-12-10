@@ -41,4 +41,16 @@ public AdminController(DoctorService doctorService, PasswordEncoder passwordEnco
         model.addAttribute("doctors", doctorService.getAllDoctors());
         return "admin/doctors-list";
     }
+
+    @PostMapping("/doctors/delete/{id}")
+    public String deleteDoctor(@PathVariable Long id) {
+        Doctor doctor = doctorService.getDoctorById(id)
+                .orElseThrow(() -> new RuntimeException("Врач не найден"));
+        if ("admin".equals(doctor.getLogin())) {
+            return "redirect:/admin/doctors?errorCannotDeleteAdmin";
+        }
+
+        doctorService.deleteDoctor(id);
+        return "redirect:/admin/doctors";
+    }
 }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Кабинет врача</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        .btn-green { background: #28a745; }
+        .btn-red { background: #dc3545; }
+        .btn-blue { background: #007bff; }
+    </style>
+</head>
+<body>
+<h2>Добро пожаловать, доктор <span th:text="${doctor.fullName}">Иванов И.И.</span>!</h2>
+<p>Ваша специальность: <span th:text="${doctor.specialty}">Хирург</span></p>
+
+<h3>Ваши записи на прием</h3>
+
+<table>
+    <tr>
+        <th>Пациент</th>
+        <th>Дата и время</th>
+        <th>Статус</th>
+        <th>Лечение / Действия</th>
+    </tr>
+    <tr th:each="app : ${appointments}">
+        <td th:text="${app.patient.fullName}">Иван Петров</td>
+        <td th:text="${app.appointmentTime}">2026-12-15 14:00</td>
+        <td th:text="${app.status}">PENDING</td>
+        <td>
+            <!-- Если статус PENDING, показываем кнопки подтверждения -->
+            <div th:if="${app.status == 'PENDING'}">
+                <form th:action="@{/doctor/appointments/{id}/confirm(id=${app.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-green">Подтвердить</button>
+                </form>
+                <form th:action="@{/doctor/appointments/{id}/cancel(id=${app.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-red">Отклонить</button>
+                </form>
+            </div>
+
+            <!-- Если статус CONFIRMED, даем форму для лечения -->
+            <div th:if="${app.status == 'CONFIRMED'}">
+                <form th:action="@{/doctor/appointments/{id}/treatment(id=${app.id})}" method="post">
+                    <input type="text" name="notes" placeholder="Введите лекарства..." required />
+                    <button type="submit" class="btn btn-blue">Завершить прием</button>
+                </form>
+            </div>
+
+            <!-- Если статус COMPLETED, просто показываем, что было назначено -->
+            <div th:if="${app.status == 'COMPLETED'}">
+                <span th:text="${app.notes}">Лекарства назначены</span>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<br>
+<form th:action="@{/logout}" method="post">
+    <button type="submit" class="btn btn-red">Выйти</button>
+</form>
+</body>
+</html>

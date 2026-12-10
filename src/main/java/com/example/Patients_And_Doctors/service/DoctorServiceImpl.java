@@ -21,7 +21,7 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
     @Override
-    public Optional<Doctor> GetDoctorById(Long id) {
+    public Optional<Doctor> getDoctorById(Long id) {
         return doctorRepository.findById(id);
     }
 
